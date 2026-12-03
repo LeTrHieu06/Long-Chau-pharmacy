@@ -1,0 +1,6 @@
+# Video va file tam khong dua len GitHub
+*.mp4
+*.mov
+*.mkv
+.DS_Store
+Thumbs.db
