@@ -2,7 +2,6 @@
  CSC12003 - HỆ QUẢN TRỊ CƠ SỞ DỮ LIỆU - ĐỒ ÁN LÝ THUYẾT
  TOPIC 1: TRANSACTIONS AND CONCURRENCY CONTROL (SQL SERVER)
  Bối cảnh: nhà thuốc thuộc chuỗi FPT Long Châu
- PHẦN A - PHẠM HOÀNG KHÔI NGUYÊN (24127295)
  MÔI TRƯỜNG VÀ DỮ LIỆU DÙNG CHUNG
 ===============================================================================
 
