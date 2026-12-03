@@ -27,22 +27,22 @@ Các phần TH2, TH3, TH4, theo dõi khóa và đo tempdb sẽ được tích h�
 
 3. CẤU TRÚC THƯ MỤC
 -------------------------------------------------------------------------------
-00_CaiDat/
+ChuanBi_CSDL_DuLieuNen/
   00_KiemTraMoiTruong.sql     Kiểm tra phiên bản, edition, quyền và CSDL hiện có.
   01_TaoCSDL_VaBang.sql       Tạo 2 CSDL, 3 bảng mỗi CSDL, khóa, ràng buộc,
                               chỉ mục và cấu hình SNAPSHOT/RCSI/ADR.
   02_ThemDuLieu.sql          Tạo dữ liệu mẫu rồi chép sang CSDL thứ hai.
   03_KiemTraSauCaiDat.sql     Kiểm tra cấu hình, số dòng, tồn kho ban đầu,
                               số hóa đơn, doanh thu, chỉ mục và dung lượng.
-99_DonDep/
+DonDep_XoaCSDL/
   XoaToanBo.sql              Xóa 2 CSDL của đồ án (chỉ chạy khi thật sự cần).
 TaiLieu/
-  02_QUY_UOC_VIET_SQL.md      Quy ước để các thành viên viết code thống nhất.
+  QUY_UOC_VIET_SQL.md         Quy ước để các thành viên viết code thống nhất.
 .gitattributes, .gitignore    Cấu hình Git dùng chung.
 
 4. CÁCH CÀI ĐẶT VÀ KIỂM TRA
 -------------------------------------------------------------------------------
-Giải nén gói, mở từng file trong 00_CaiDat, kết nối tới SQL Server và chạy
+Giải nén gói, mở từng file trong ChuanBi_CSDL_DuLieuNen, kết nối tới SQL Server và chạy
 toàn bộ từng file theo thứ tự 00 -> 01 -> 02 -> 03. Dùng F5 trong SSMS
 hoặc lệnh MS SQL: Execute Query trong VS Code (không chọn riêng một đoạn).
 Kiểm tra Messages/Results sau mỗi file; nếu có lỗi, dừng và xử lý trước
@@ -87,10 +87,10 @@ file kiểm tra để xác nhận trên SQL Server thực tế.
 -------------------------------------------------------------------------------
 Sau khi cài đặt, chia sẻ phần môi trường và dữ liệu chung cho cả nhóm.
 Mỗi thành viên tự bổ sung thủ tục, script chạy, reset và kiểm tra của
-tình huống được giao theo TaiLieu/02_QUY_UOC_VIET_SQL.md.
+tình huống được giao theo TaiLieu/QUY_UOC_VIET_SQL.md.
 Không tự đổi schema, tên cột, mã mặt hàng hoặc cấu hình CSDL.
 
-Chỉ chạy 99_DonDep/XoaToanBo.sql khi muốn xóa hoàn toàn cả hai CSDL.
+Chỉ chạy DonDep_XoaCSDL/XoaToanBo.sql khi muốn xóa hoàn toàn cả hai CSDL.
 Lệnh này làm mất toàn bộ dữ liệu và thủ tục trong hai CSDL của đồ án.
 
 Các file SQL được giữ nguyên từ gói nguồn, lưu UTF-8 có BOM.

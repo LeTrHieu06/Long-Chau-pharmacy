@@ -1,8 +1,8 @@
 ﻿/*=============================================================================
-  99_DonDep/XoaToanBo.sql
+  DonDep_XoaCSDL/XoaToanBo.sql
   Mục đích : Xóa hẳn 2 CSDL của đồ án sau khi quay video xong.
   CẢNH BÁO : Mất toàn bộ dữ liệu và thủ tục. Muốn chạy lại thì cài đặt lại từ
-             00_CaiDat/01_TaoCSDL_VaBang.sql.
+             ChuanBi_CSDL_DuLieuNen/01_TaoCSDL_VaBang.sql.
   Chạy ở   : một cửa sổ bất kỳ. Nên đóng các cửa sổ NV1, NV2 trước khi chạy.
 =============================================================================*/
 USE master
