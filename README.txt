@@ -13,8 +13,10 @@ và dọn dẹp. Kèm theo là quy ước viết SQL và dữ liệu dùng chung
 
 Theo phân công mới, TH1 (Dirty Read) do Nguyễn Hữu Nhật Minh phụ trách.
 Toàn bộ script và hướng dẫn thực nghiệm TH1 đã được tách khỏi gói này.
-TH3 (Lost Update) do Nguyên phụ trách nhưng không nằm trong gói hiện tại.
-Các phần TH2, TH3, TH4, theo dõi khóa và đo tempdb sẽ được tích hợp riêng.
+TH3 (Lost Update) do Nguyên phụ trách, nằm trong thư mục LostUpdate; cách chạy
+và kết quả dự kiến ghi trong LostUpdate/README.md (chưa chạy trên SQL Server).
+Các phần TH1, TH2, TH4 và theo dõi khóa do từng thành viên đưa vào các thư mục
+DirtyRead, NonRepeatableRead, PhantomRead và utils; phần đo tempdb chưa có.
 
 2. YÊU CẦU MÔI TRƯỜNG
 -------------------------------------------------------------------------------
@@ -38,6 +40,14 @@ DonDep_XoaCSDL/
   XoaToanBo.sql              Xóa 2 CSDL của đồ án (chỉ chạy khi thật sự cần).
 TaiLieu/
   QUY_UOC_VIET_SQL.md         Quy ước để các thành viên viết code thống nhất.
+LostUpdate/                   TH3 Hai nhân viên cùng bán (Nguyên).
+  TH3_0_TaoThuTuc.sql         Tạo 3 thủ tục bán hàng trong LongChau_Locking.
+  TH3_1_Reset.sql             MH0003 về tồn 10, xóa hóa đơn 9300..9399.
+  TH3_2_KiemTra.sql           Kiểm tra cuối: ĐÚNG hoặc SAI LỆCH.
+  TH3_3_XemDeadlock.sql       Lấy đồ thị deadlock từ system_health.
+  LU01..LU07_*_NV1/NV2_*.sql  7 cặp script cho 2 cửa sổ NV1 và NV2.
+DirtyRead/, NonRepeatableRead/, PhantomRead/, utils/
+                              TH1 (Nhật Minh), TH2 (Hiếu), TH4 và theo dõi khóa (Ngạn).
 .gitattributes, .gitignore    Cấu hình Git dùng chung.
 
 4. CÁCH CÀI ĐẶT VÀ KIỂM TRA
