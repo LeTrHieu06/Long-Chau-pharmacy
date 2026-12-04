@@ -1,6 +1,6 @@
 ﻿CREATE
 OR ALTER
-PROCEDURE dbo.LapHoaDonBanHang
+PROCEDURE dbo.LapHoaDon
 @MaHoaDon INT,
 @MaMatHang CHAR(6),
 @SoLuongBan INT,
