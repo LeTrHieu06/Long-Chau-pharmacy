@@ -1,4 +1,9 @@
-﻿USE LongChau_Locking
+﻿/*
+  NR03_Snapshot_NV1_TraCuuTonKhoRoiKiemTraLai.sql - TH2, cấu hình NR03 (NV1 dùng SNAPSHOT)
+  Cách chạy : chạy TH2_1_Reset.sql, chạy file này TRƯỚC, rồi trong vòng 5 giây chạy file NV2
+  Dự kiến   : đọc lần 1 = 0, đọc lần 2 = 0: không có non-repeatable read, dù NV2 đã nhập xong
+*/
+USE LongChau_Locking
 GO
 
 DECLARE @LucBatDau DATETIME2 = SYSDATETIME()

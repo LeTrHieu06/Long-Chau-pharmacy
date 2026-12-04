@@ -1,4 +1,9 @@
-﻿USE LongChau_Locking
+﻿/*
+  NR01_ReadCommitted_NV1_TraCuuTonKhoRoiKiemTraLai.sql - TH2, cấu hình NR01 (NV1 dùng READ COMMITTED)
+  Cách chạy : chạy TH2_1_Reset.sql, chạy file này TRƯỚC, rồi trong vòng 5 giây chạy file NV2
+  Dự kiến   : đọc lần 1 = 0, đọc lần 2 = 10: có non-repeatable read
+*/
+USE LongChau_Locking
 GO
 
 DECLARE @LucBatDau DATETIME2 = SYSDATETIME()

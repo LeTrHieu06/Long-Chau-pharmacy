@@ -1,11 +1,15 @@
-﻿
-/*　待機イベント察知
+﻿-- Script theo dõi khóa dùng chung, chạy ở cửa sổ thứ ba trong lúc NV1 hoặc NV2 đang chờ.
+-- Các tình huống đều chạy trong LongChau_Locking; riêng DR03 của TH1 thì đổi dòng dưới thành LongChau_RCSI.
+USE LongChau_Locking;
+GO
 
-アウトプットサンプル
+/* Tìm các phiên đang phải chờ khóa và phiên đang chặn chúng
 
-PhienDangCho  PhienDangChan  LoaiCho  ThoiGianCho_ms  MucCoLapCuaPhienCho
-------------  -------------  -------  --------------  -------------------
-58            54             LCK_M_X  3200            READ COMMITTED
+Ví dụ kết quả
+
+PhienDangCho  PhienDangChan  LoaiCho  ThoiGianCho_ms  ThoiDiemBatDauCho    MucCoLap
+------------  -------------  -------  --------------  -------------------  --------------
+58            54             LCK_M_X  3200            2026-12-04 10:15:03  READ COMMITTED
 
 */
 SELECT session_id AS PhienDangCho,
@@ -25,12 +29,12 @@ FROM sys.dm_exec_requests
 WHERE database_id = DB_ID()
   AND blocking_session_id > 0
   AND wait_type LIKE 'LCK[_]M[_]%'
--- ロック待ちの開始時刻が早い順に並べる
+-- Phiên bắt đầu chờ sớm nhất xếp lên trước
 ORDER BY ThoiDiemBatDauCho ASC, session_id ASC;
 
-/* セッションごとにロックの対象、モード、状態を表示する。
+/* Với từng phiên, liệt kê các khóa đang giữ hoặc đang chờ: khóa trên đối tượng nào, chế độ khóa, trạng thái.
 
-アウトプットサンプル
+Ví dụ kết quả
 
 MaPhien  TenBang  TenChiMuc          LoaiTaiNguyen  CheDoKhoa  TrangThai
 -------  -------  -----------------  -------------  ---------  ---------
@@ -41,16 +45,16 @@ MaPhien  TenBang  TenChiMuc          LoaiTaiNguyen  CheDoKhoa  TrangThai
 58       HoaDon   NULL               OBJECT         IX         GRANT
 58       HoaDon   IX_HoaDon_NgayLap  KEY            RangeI-N   WAIT
 
-ロック要求ごとに、セッションID・ロックモード・状態は sys.dm_tran_locks から直接取得する。
-テーブル名とインデックス名は、resource_type に応じて次のように調べる。
+Mã phiên, chế độ khóa và trạng thái của mỗi yêu cầu khóa lấy trực tiếp từ sys.dm_tran_locks.
+Tên bảng và tên chỉ mục được tra theo resource_type như sau:
 
-  OBJECT（テーブル） → resource_associated_entity_id がそのまま object_id。インデックス名は NULL。
-  KEY / PAGE / RID / HOBT → resource_associated_entity_id を sys.partitions.hobt_id と照合し、
-                            一致した行から object_id と index_id を取得する。
+  OBJECT (bảng)           -> resource_associated_entity_id chính là object_id. Tên chỉ mục để NULL.
+  KEY / PAGE / RID / HOBT -> so resource_associated_entity_id với sys.partitions.hobt_id,
+                             lấy object_id và index_id từ dòng khớp.
 
-  object_id → sys.tables.name（テーブル名）
-  object_id と index_id → sys.indexes.name（インデックス名）
-  対応する名前が見つからない場合もロック行を表示し、その名前は NULL とする。
+  object_id               -> sys.tables.name (tên bảng)
+  object_id và index_id   -> sys.indexes.name (tên chỉ mục)
+  Nếu không tra được tên thì vẫn hiện dòng khóa đó, tên để NULL.
 */
 SELECT sys_locks.request_session_id AS MaPhien,
        sys_tables.name AS TenBang,
