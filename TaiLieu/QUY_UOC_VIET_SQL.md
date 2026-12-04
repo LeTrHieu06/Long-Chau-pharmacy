@@ -81,7 +81,7 @@ Tên phải cho người đọc biết ngay nó làm gì hoặc chứa gì trong
 
 | Đối tượng | Quy tắc | Nên | Không nên |
 |---|---|---|---|
-| Thủ tục | Động từ + đối tượng nghiệp vụ, tiếng Việt không dấu, viết hoa chữ cái đầu mỗi từ; không viết tắt, không tiền tố kỹ thuật | `NhapBoSungHang`, `TongHopDoanhThuCuoiCa` | `USP_NBSH`, `sp_Update1`, `USP_TH2_NV2` |
+| Thủ tục | Động từ + đối tượng nghiệp vụ, tiếng Việt không dấu, viết hoa chữ cái đầu mỗi từ; không viết tắt, không tiền tố kỹ thuật | `NhapBoSungHang`, `TinhDoanhThuTrongNgay` | `USP_NBSH`, `sp_Update1`, `USP_TH2_NV2` |
 | Nhóm thủ tục cùng một nghiệp vụ | Tên nghiệp vụ, dấu gạch dưới, rồi cách làm | `BanHang_TruThangVaoTonKho` | `BanHang2`, `BanHang_V3` |
 | Tham số, biến | Danh từ nói rõ giá trị là gì và ở thời điểm nào | `@TonKhoLucXem`, `@TonKhoSauKhiBan`, `@SoLuongKhachCan` | `@a`, `@temp`, `@x1`, `@kq` |
 | Thời gian chờ | Nói rõ đang chờ việc gì | `@ThoiGianTuVanKhach`, `@ThoiGianChoKhachXacNhan` | `@delay`, `@t` |
