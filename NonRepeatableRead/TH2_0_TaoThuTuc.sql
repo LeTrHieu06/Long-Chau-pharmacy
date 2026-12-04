@@ -16,6 +16,8 @@ AS
 BEGIN
     SET NOCOUNT ON
     SET @MaKetQua = 0
+    SET @TonKhoLanDau = NULL
+    SET @TonKhoLanSau = NULL
 
     -- Đặt mức cô lập trước khi mở giao tác
     IF @MucCoLap = 'READ COMMITTED'       SET TRANSACTION ISOLATION LEVEL READ COMMITTED
@@ -32,6 +34,16 @@ BEGIN
     BEGIN TRY
         -- Đọc lần 1
         SELECT @TonKhoLanDau = SoLuongTonKho FROM MatHang WHERE MaMatHang = @MaMatHang
+
+        -- Không có dòng nào thì biến vẫn là NULL: sai mã mặt hàng, dừng lại
+        IF @TonKhoLanDau IS NULL
+        BEGIN
+            PRINT N'[NV1] Không tìm thấy mặt hàng ' + @MaMatHang
+            SET @MaKetQua = 1
+            ROLLBACK TRANSACTION
+            RETURN
+        END
+
         PRINT N'[NV1 ' + CONVERT(VARCHAR(8), GETDATE(), 108) + N'] Đọc lần 1 = '
               + CAST(@TonKhoLanDau AS VARCHAR(10)) + N', mời khách chờ'
 
@@ -69,6 +81,7 @@ AS
 BEGIN
     SET NOCOUNT ON
     SET @MaKetQua = 0
+    SET @TonKhoSauKhiNhap = NULL
     SET TRANSACTION ISOLATION LEVEL READ COMMITTED
 
     BEGIN TRANSACTION
@@ -80,6 +93,15 @@ BEGIN
         UPDATE MatHang
         SET SoLuongTonKho = SoLuongTonKho + @SoLuongNhap
         WHERE MaMatHang = @MaMatHang
+
+        -- UPDATE không sửa được dòng nào: sai mã mặt hàng, không có gì để nhập
+        IF @@ROWCOUNT = 0
+        BEGIN
+            PRINT N'[NV2] Không tìm thấy mặt hàng ' + @MaMatHang
+            SET @MaKetQua = 1
+            ROLLBACK TRANSACTION
+            RETURN
+        END
 
         SELECT @TonKhoSauKhiNhap = SoLuongTonKho FROM MatHang WHERE MaMatHang = @MaMatHang
         PRINT N'[NV2 ' + CONVERT(VARCHAR(8), GETDATE(), 108) + N'] Đã nhập xong, tồn kho = '

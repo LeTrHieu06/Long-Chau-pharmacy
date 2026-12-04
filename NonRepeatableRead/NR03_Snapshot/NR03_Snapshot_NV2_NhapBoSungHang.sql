@@ -1,4 +1,9 @@
-﻿USE LongChau_Locking
+﻿/*
+  NR03_Snapshot_NV2_NhapBoSungHang.sql - TH2, cấu hình NR03 (NV1 dùng SNAPSHOT)
+  Cách chạy : chạy file này trong vòng 5 giây SAU KHI đã chạy file NV1
+  Dự kiến   : không phải chờ, nhập xong ngay, tồn kho sau khi nhập = 10
+*/
+USE LongChau_Locking
 GO
 
 DECLARE @LucBatDau DATETIME2 = SYSDATETIME()
