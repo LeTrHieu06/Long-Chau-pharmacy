@@ -1,8 +1,12 @@
-﻿CREATE OR ALTER PROCEDURE dbo.LapHoaDon
+﻿USE LongChau_Locking;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.LapHoaDon
     @MaHoaDon INT,
     @MaMatHang CHAR(6),
     @SoLuongBan INT,
     @TenNhanVien NVARCHAR(20),
+    @NgayLap DATETIME2(0),   -- ngày giờ lập hóa đơn, để hóa đơn rơi vào đúng ngày NV1 đang tổng hợp
     @Commit BIT OUTPUT
 AS
 BEGIN
@@ -17,6 +21,7 @@ BEGIN
         BEGIN TRANSACTION;
 
         IF @MaHoaDon IS NULL
+           OR @NgayLap IS NULL
            OR @SoLuongBan IS NULL
            OR @SoLuongBan <= 0
         BEGIN
@@ -43,8 +48,8 @@ BEGIN
         PRINT CONCAT(N'[', @TenNhanVien, N' ', CONVERT(VARCHAR(12), SYSDATETIME(), 114),
                      N'] Bắt đầu ghi hóa đơn ', @MaHoaDon);
 
-        INSERT INTO dbo.HoaDon (MaHoaDon, TongTien)
-        VALUES (@MaHoaDon, @TongTien);
+        INSERT INTO dbo.HoaDon (MaHoaDon, NgayLap, TongTien)
+        VALUES (@MaHoaDon, @NgayLap, @TongTien);
 
         PRINT CONCAT(N'[', @TenNhanVien, N' ', CONVERT(VARCHAR(12), SYSDATETIME(), 114),
                      N'] Đã ghi hóa đơn ', @MaHoaDon);
