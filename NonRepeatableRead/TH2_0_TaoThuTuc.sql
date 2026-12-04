@@ -1,7 +1,4 @@
-﻿/*
-  TH2_0_TaoThuTuc.sql - TH2 Nhập bổ sung hàng (non-repeatable read)
-  Mục đích : Tạo thủ tục NV1 (TraCuuTonKhoRoiKiemTraLai) và NV2 (NhapBoSungHang)
-*/
+﻿-- TH2: tạo thủ tục NV1 và NV2. Chạy 1 lần trước khi thí nghiệm.
 USE LongChau_Locking
 GO
 

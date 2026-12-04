@@ -1,7 +1,4 @@
-﻿/*
-  TH2_1_Reset.sql - TH2 Nhập bổ sung hàng (non-repeatable read)
-  Mục đích : Đưa tồn kho MH0002 về 0 (hết hàng)
-*/
+﻿-- TH2: đưa tồn kho MH0002 về 0. Chạy trước mỗi lượt.
 USE LongChau_Locking
 GO
 

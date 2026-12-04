@@ -1,7 +1,4 @@
-﻿/*
-  TH2_2_KiemTra.sql - TH2 Nhập bổ sung hàng (non-repeatable read)
-  Mục đích : Kiểm tra tồn kho MH0002 sau khi NV1 và NV2 chạy xong
-*/
+﻿-- TH2: kiểm tra tồn kho cuối. Chạy sau mỗi lượt. Dự kiến 10, "Tồn kho đúng".
 USE LongChau_Locking
 GO
 
