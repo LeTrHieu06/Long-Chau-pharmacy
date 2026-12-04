@@ -1,6 +1,6 @@
 # Quy ước viết SQL dùng chung cho nhóm
 
-Tài liệu này là quy ước chung cho cả bốn tình huống, không phải danh sách source có sẵn trong ZIP môi trường. Theo phân công mới, Nhật Minh phụ trách TH1, Hiếu phụ trách TH2, Nguyên phụ trách TH3 và Ngạn phụ trách TH4. Các tên thủ tục, mã kết quả và khoảng mã hóa đơn bên dưới được giữ làm quy ước để tích hợp về sau; gói hiện tại không chứa các thủ tục thực nghiệm.
+Tài liệu này là quy ước chung cho cả bốn tình huống. Nhật Minh phụ trách TH1 (thư mục `DirtyRead`), Hiếu phụ trách TH2 (`NonRepeatableRead`), Nguyên phụ trách TH3 (`LostUpdate`) và Ngạn phụ trách TH4 (`PhantomRead`) cùng script theo dõi khóa (`utils`). Mục 5 và mục 6 ghi theo code đang có trong repo.
 
 Đồ án lý thuyết không giới hạn cách viết SQL. Nhóm vẫn tự nguyện theo quy ước của thầy hướng dẫn thực hành, để code giống cách học trên lớp và mỗi thành viên dễ giải thích khi vấn đáp.
 
@@ -13,7 +13,7 @@ Tài liệu này là quy ước chung cho cả bốn tình huống, không phả
 | Tên thủ tục, tên biến dễ hiểu, sát nghiệp vụ | Đọc tên là biết nó làm gì hoặc chứa gì; quy tắc và danh sách ở mục 4 và 5 |
 | Trả kết quả qua tham số OUTPUT | Mọi thủ tục trả `@MaKetQua` cùng các giá trị cần xem (`@TonKhoDocDuoc`, `@TonKhoLanDau`, ...); script gọi in chúng ra bằng `SELECT` |
 | Khung giao tác `BEGIN TRAN` + `TRY/CATCH` | Theo đúng khung trong slide (mục 2) |
-| `SET TRANSACTION ISOLATION LEVEL` đặt trong thủ tục | Mức cô lập được chọn **bên trong** thủ tục qua tham số `@MucCoLap`, hoặc ghi cố định (`BanHang_KhoaMatHangTruocKhiBan`, `LapBaoCaoBangGia`) |
+| `SET TRANSACTION ISOLATION LEVEL` đặt trong thủ tục | Mức cô lập được chọn **bên trong** thủ tục qua tham số `@MucCoLap`, hoặc ghi cố định (`BanHang_KhoaMatHangTruocKhiBan`, `LapBaoCaoBangGia`). Riêng TH4, giao tác của NV1 được mở trong script nên mức cô lập đặt ở đầu script NV1 và được trả về READ COMMITTED ở cuối script |
 | `WAITFOR DELAY` để tạo xen kẽ giữa 2 giao tác | Mọi thủ tục thí nghiệm chờ `'00:00:15'` giữa bước đọc và bước ghi (hoặc giữa 2 lần đọc) |
 | Gợi ý khóa dạng `WITH (UPDLOCK)` | `BanHang_KhoaMatHangTruocKhiBan` |
 
@@ -100,7 +100,7 @@ Các biến dùng chung ở mọi thủ tục:
 | `@MaKetQua` | Mã kết quả trả về, ý nghĩa ở mục 6 |
 | `@LucBatDau` | (trong script cửa sổ) thời điểm bắt đầu chạy, để tính `ThoiGianChay_giay` |
 
-## 5. Danh sách thủ tục dự kiến của cả nhóm
+## 5. Danh sách thủ tục của cả nhóm
 
 | Thủ tục | Tình huống | Vai trò |
 |---|---|---|
@@ -111,10 +111,10 @@ Các biến dùng chung ở mọi thủ tục:
 | `BanHang_GhiTonTheoSoDaXem` | TH3 | Xem tồn kho, tư vấn khách, rồi ghi tồn mới tính từ số đã xem lúc đầu (dễ lost update) |
 | `BanHang_KhoaMatHangTruocKhiBan` | TH3 | Như trên, nhưng khóa mặt hàng ngay từ lúc xem tồn bằng `WITH (UPDLOCK)` |
 | `BanHang_TruThangVaoTonKho` | TH3 | Trừ thẳng số lượng bán vào tồn kho hiện tại bằng 1 câu UPDATE có điều kiện |
-| `TongHopDoanhThuCuoiCa` | TH4 | NV1 đếm hóa đơn và doanh thu trong ngày 2 lần |
-| `LapHoaDonBanHang` | TH4 | NV2 lập hóa đơn với ngày lập cho trước |
-| `LapBaoCaoBangGia` | Đo tempdb | Quản lý lập báo cáo bảng giá, giao tác SNAPSHOT kéo dài khoảng 60 giây |
-| `DieuChinhGiaHangLoat` | Đo tempdb | Cập nhật giá hàng loạt để sinh phiên bản dòng |
+| `TinhDoanhThuTrongNgay` | TH4 | Đếm số hóa đơn và tính doanh thu của một ngày; script NV1 gọi 2 lần trong cùng một giao tác |
+| `LapHoaDon` | TH4 | NV2 trừ tồn kho và lập hóa đơn với ngày lập cho trước (`@NgayLap`) |
+| `LapBaoCaoBangGia` | Đo tempdb | Quản lý lập báo cáo bảng giá, giao tác SNAPSHOT kéo dài khoảng 60 giây (dự kiến, chưa có trong repo) |
+| `DieuChinhGiaHangLoat` | Đo tempdb | Cập nhật giá hàng loạt để sinh phiên bản dòng (dự kiến, chưa có trong repo) |
 
 ## 6. Ý nghĩa `@MaKetQua`
 
@@ -126,7 +126,10 @@ Các biến dùng chung ở mọi thủ tục:
 | -1 | Mức cô lập truyền vào không hợp lệ, chưa mở giao tác |
 | 1205 | Bị chọn làm nạn nhân deadlock, giao tác đã bị hủy |
 | 3960 | Xung đột cập nhật ở mức SNAPSHOT, giao tác đã bị hủy |
+| 50001 | Cửa sổ gọi thủ tục đang có giao tác mở sẵn, thủ tục không chạy (chỉ TH1) |
 | Khác | Mã lỗi SQL Server khác, xem tab Messages |
+
+Thủ tục `LapHoaDon` của TH4 không trả `@MaKetQua` mà trả `@Commit` (1 là đã COMMIT, 0 là chưa); mã lỗi nếu có được in ở tab Messages.
 
 ## 7. Quy ước dữ liệu và tên file
 
