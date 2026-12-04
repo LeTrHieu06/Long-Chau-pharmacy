@@ -1,0 +1,54 @@
+TH1 DR01 · lượt 01 · lần thử 01
+CSDL LongChau_Locking
+
+=== Reset trước lượt chạy ===
+TenCSDL
+-------
+LongChau_Locking
+
+(1 rows affected)
+
+(0 rows affected)
+
+(0 rows affected)
+
+(1 rows affected)
+Đã reset TH1. Tồn kho MH0001 bằng 10 và phạm vi hóa đơn 9100–9199 đã được dọn.
+
+=== NV1 Results và Messages ===
+Changed database context to 'LongChau_Locking'.
+TH1 DR01 [NV1 04:24:10.196] Bắt đầu. CSDL=LongChau_Locking, SPID=66, RCSI=0.
+TH1 [NV1 04:24:10.209] Bắt đầu trừ 1 hộp của MH0001.
+TH1 [NV1 04:24:10.209] Đã trừ tồn kho. Bắt đầu đọc tồn tạm và đơn giá trong giao tác.
+TH1 [NV1 04:24:10.209] Đã đọc tồn tạm = 9, đơn giá = 35000.
+TH1 [NV1 04:24:10.209] Bắt đầu ghi hóa đơn 9100.
+TH1 [NV1 04:24:10.209] Đã ghi hóa đơn. Bắt đầu ghi chi tiết.
+TH1 [NV1 04:24:10.209] Đã ghi chi tiết hóa đơn.
+TH1 [NV1 04:24:10.209] Bắt đầu chờ khách xác nhận trong 15 giây.
+TH1 [NV1 04:24:25.210] Đã hết thời gian chờ. Khách hủy hóa đơn, bắt đầu ROLLBACK.
+TH1 [NV1 04:24:25.215] Đã ROLLBACK. Tồn tạm trước khi hủy = 9.
+MaCauHinh|VaiTro|TenCSDL|SPID|RCSIBat|MucCoLap|LucBatDau|LucKetThuc|ThoiGianChay_ms|MaKetQua|TonKhoTamThoi
+---------|------|-------|----|-------|--------|---------|----------|---------------|--------|-------------
+DR01|NV1|LongChau_Locking|66|0|READ COMMITTED|2026-12-04 04:24:10.1966776|2026-12-04 04:24:25.2150295|15019|2|9
+
+(1 rows affected)
+
+=== NV2 Results và Messages ===
+Changed database context to 'LongChau_Locking'.
+TH1 DR01 [NV2 04:24:12.659] Bắt đầu. CSDL=LongChau_Locking, SPID=78, RCSI=0.
+TH1 [NV2 04:24:12.667] Bắt đầu đọc tồn kho MH0001 ở READ UNCOMMITTED.
+TH1 [NV2 04:24:12.667] Đã đọc tồn kho = 9.
+TH1 [NV2 04:24:12.667] Không đủ 10 hộp. Bắt đầu COMMIT.
+TH1 [NV2 04:24:12.667] Đã COMMIT.
+MaCauHinh|VaiTro|TenCSDL|SPID|RCSIBat|MucCoLap|LucBatDau|LucKetThuc|ThoiGianChay_ms|MaKetQua|TonKhoDocDuoc|DuHang
+---------|------|-------|----|-------|--------|---------|----------|---------------|--------|-------------|------
+DR01|NV2|LongChau_Locking|78|0|READ UNCOMMITTED|2026-12-04 04:24:12.6592490|2026-12-04 04:24:12.6677194|8|0|9|0
+
+(1 rows affected)
+
+=== Kiểm tra cuối trước lần reset tiếp theo ===
+TenCSDL|MaMatHang|TonKhoMH0001|SoHoaDonTH1|SoDongChiTietTH1|KetLuan
+-------|---------|------------|-----------|----------------|-------
+LongChau_Locking|MH0001|10|0|0|ĐẠT
+
+(1 rows affected)
