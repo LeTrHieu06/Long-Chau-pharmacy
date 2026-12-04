@@ -4,21 +4,21 @@ GO
 -- SERIALIZABLE
 SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 -- Ngày tổng hợp là 20/11/2026: dữ liệu nền có sẵn 43 hóa đơn, doanh thu 18.444.000 đ
+-- Dự kiến: bước 1 đếm được 43 hóa đơn; danh sách chi tiết vẫn 43 dòng -> không có phantom. NV2 phải chờ tới khi NV1 COMMIT.
 DECLARE @Ngay DATE = '2026-11-20';
 
 BEGIN TRY
     BEGIN TRANSACTION;
 
-    PRINT CONCAT(N'[NV1 ', CONVERT(VARCHAR(12), SYSDATETIME(), 114), N'] Tổng hợp lần 1');
+    -- Bước 1: đếm số hóa đơn và tính doanh thu trong ngày
+    PRINT CONCAT(N'[NV1 ', CONVERT(VARCHAR(12), SYSDATETIME(), 114), N'] Đếm hóa đơn và tính doanh thu');
     EXEC dbo.TinhDoanhThuTrongNgay @NgayTongHop = @Ngay;
     -- Trong lúc chờ, NV2 lập thêm một hóa đơn mới của ngày này
     WAITFOR DELAY '00:00:15';
 
-    -- Tổng hợp lần 2 bằng đúng thủ tục của lần 1 để so hai kết quả
-    PRINT CONCAT(N'[NV1 ', CONVERT(VARCHAR(12), SYSDATETIME(), 114), N'] Tổng hợp lần 2');
-    EXEC dbo.TinhDoanhThuTrongNgay @NgayTongHop = @Ngay;
-
-    -- Danh sách hóa đơn trong ngày; hóa đơn mới của NV2 (nếu NV1 thấy được) nằm ở cuối
+    -- Bước 2: in chi tiết hóa đơn trong ngày, cùng điều kiện ngày với bước 1.
+    -- Nếu có phantom thì số dòng ở đây nhiều hơn số hóa đơn đã đếm ở bước 1
+    PRINT CONCAT(N'[NV1 ', CONVERT(VARCHAR(12), SYSDATETIME(), 114), N'] In chi tiết hóa đơn');
     SELECT MaHoaDon, NgayLap, TongTien
     FROM dbo.HoaDon
     WHERE CONVERT(DATE, NgayLap) = @Ngay

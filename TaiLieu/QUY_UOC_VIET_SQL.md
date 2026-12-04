@@ -1,6 +1,6 @@
 # Quy ước viết SQL dùng chung cho nhóm
 
-Tài liệu này là quy ước chung cho cả bốn tình huống. Nhật Minh phụ trách TH1 (thư mục `DirtyRead`), Hiếu phụ trách TH2 (`NonRepeatableRead`), Nguyên phụ trách TH3 (`LostUpdate`) và Ngạn phụ trách TH4 (`PhantomRead`) cùng script theo dõi khóa (`utils`). Mục 5 và mục 6 ghi theo code đang có trong repo.
+Tài liệu này là quy ước chung cho cả bốn tình huống. Nhật Minh phụ trách TH1 (thư mục `DirtyRead`), Hiếu phụ trách TH2 (`NonRepeatableRead`) và phần đo tempdb (`ChiPhiTempdb`), Nguyên phụ trách TH3 (`LostUpdate`) và Ngạn phụ trách TH4 (`PhantomRead`) cùng script theo dõi khóa (`utils`). Mục 5 và mục 6 ghi theo code đang có trong repo.
 
 Đồ án lý thuyết không giới hạn cách viết SQL. Nhóm vẫn tự nguyện theo quy ước của thầy hướng dẫn thực hành, để code giống cách học trên lớp và mỗi thành viên dễ giải thích khi vấn đáp.
 
@@ -81,7 +81,7 @@ Tên phải cho người đọc biết ngay nó làm gì hoặc chứa gì trong
 
 | Đối tượng | Quy tắc | Nên | Không nên |
 |---|---|---|---|
-| Thủ tục | Động từ + đối tượng nghiệp vụ, tiếng Việt không dấu, viết hoa chữ cái đầu mỗi từ; không viết tắt, không tiền tố kỹ thuật | `NhapBoSungHang`, `TongHopDoanhThuCuoiCa` | `USP_NBSH`, `sp_Update1`, `USP_TH2_NV2` |
+| Thủ tục | Động từ + đối tượng nghiệp vụ, tiếng Việt không dấu, viết hoa chữ cái đầu mỗi từ; không viết tắt, không tiền tố kỹ thuật | `NhapBoSungHang`, `TinhDoanhThuTrongNgay` | `USP_NBSH`, `sp_Update1`, `USP_TH2_NV2` |
 | Nhóm thủ tục cùng một nghiệp vụ | Tên nghiệp vụ, dấu gạch dưới, rồi cách làm | `BanHang_TruThangVaoTonKho` | `BanHang2`, `BanHang_V3` |
 | Tham số, biến | Danh từ nói rõ giá trị là gì và ở thời điểm nào | `@TonKhoLucXem`, `@TonKhoSauKhiBan`, `@SoLuongKhachCan` | `@a`, `@temp`, `@x1`, `@kq` |
 | Thời gian chờ | Nói rõ đang chờ việc gì | `@ThoiGianTuVanKhach`, `@ThoiGianChoKhachXacNhan` | `@delay`, `@t` |
@@ -111,10 +111,10 @@ Các biến dùng chung ở mọi thủ tục:
 | `BanHang_GhiTonTheoSoDaXem` | TH3 | Xem tồn kho, tư vấn khách, rồi ghi tồn mới tính từ số đã xem lúc đầu (dễ lost update) |
 | `BanHang_KhoaMatHangTruocKhiBan` | TH3 | Như trên, nhưng khóa mặt hàng ngay từ lúc xem tồn bằng `WITH (UPDLOCK)` |
 | `BanHang_TruThangVaoTonKho` | TH3 | Trừ thẳng số lượng bán vào tồn kho hiện tại bằng 1 câu UPDATE có điều kiện |
-| `TinhDoanhThuTrongNgay` | TH4 | Đếm số hóa đơn và tính doanh thu của một ngày; script NV1 gọi 2 lần trong cùng một giao tác |
+| `TinhDoanhThuTrongNgay` | TH4 | Đếm số hóa đơn và tính doanh thu của một ngày; script NV1 gọi thủ tục này, chờ, rồi in chi tiết hóa đơn trong cùng một giao tác |
 | `LapHoaDon` | TH4 | NV2 trừ tồn kho và lập hóa đơn với ngày lập cho trước (`@NgayLap`) |
-| `LapBaoCaoBangGia` | Đo tempdb | Quản lý lập báo cáo bảng giá, giao tác SNAPSHOT kéo dài khoảng 60 giây (dự kiến, chưa có trong repo) |
-| `DieuChinhGiaHangLoat` | Đo tempdb | Cập nhật giá hàng loạt để sinh phiên bản dòng (dự kiến, chưa có trong repo) |
+| `LapBaoCaoBangGia` | Đo tempdb | Quản lý lập báo cáo bảng giá, giao tác SNAPSHOT kéo dài khoảng 60 giây |
+| `DieuChinhGiaHangLoat` | Đo tempdb | Cập nhật giá hàng loạt để sinh phiên bản dòng; mỗi lượt tăng rồi giảm cùng mức nên giá cuối không đổi |
 
 ## 6. Ý nghĩa `@MaKetQua`
 
