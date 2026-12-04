@@ -9,6 +9,14 @@
   9 ở READ UNCOMMITTED, 10 ở cả hai cấu hình READ COMMITTED.
 =============================================================================*/
 
+IF DB_NAME() NOT IN (N'LongChau_Locking', N'LongChau_RCSI')
+BEGIN
+    RAISERROR(N'Chọn LongChau_Locking hoặc LongChau_RCSI để tạo thủ tục TH1.', 16, 1);
+    -- RETURN chỉ kết thúc batch hiện tại. NOEXEC bỏ qua cả hai batch tạo thủ tục.
+    SET NOEXEC ON;
+END;
+GO
+
 CREATE OR ALTER PROCEDURE dbo.LapHoaDonChoKhachXacNhan
     @MaHoaDon INT,
     @MaMatHang CHAR(6),
@@ -227,4 +235,7 @@ BEGIN
         RETURN;
     END CATCH;
 END;
+GO
+
+SET NOEXEC OFF;
 GO

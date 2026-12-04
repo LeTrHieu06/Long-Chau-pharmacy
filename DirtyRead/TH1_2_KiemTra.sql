@@ -15,27 +15,42 @@ BEGIN
     RETURN;
 END;
 
-SELECT @TenCSDL AS TenCSDL,
-       'MH0001' AS MaMatHang,
-       KetQua.TonKhoMH0001,
-       KetQua.SoHoaDonTH1,
-       KetQua.SoDongChiTietTH1,
-       CASE
-           WHEN KetQua.TonKhoMH0001 IS NULL THEN N'KHÔNG ĐẠT - Thiếu mặt hàng nền MH0001'
-           WHEN KetQua.TonKhoMH0001 = 10
-                AND KetQua.SoHoaDonTH1 = 0
-                AND KetQua.SoDongChiTietTH1 = 0 THEN N'ĐẠT'
-           ELSE N'KHÔNG ĐẠT'
-       END AS KetLuan
-FROM (
-    SELECT (SELECT SoLuongTonKho
-            FROM dbo.MatHang
-            WHERE MaMatHang = 'MH0001') AS TonKhoMH0001,
-           (SELECT COUNT_BIG(*)
-            FROM dbo.HoaDon
-            WHERE MaHoaDon BETWEEN 9100 AND 9199) AS SoHoaDonTH1,
-           (SELECT COUNT_BIG(*)
-            FROM dbo.ChiTietHoaDon
-            WHERE MaHoaDon BETWEEN 9100 AND 9199) AS SoDongChiTietTH1
-) AS KetQua;
+DECLARE @BatGiaoTacNgamDinh BIT = CASE WHEN (@@OPTIONS & 2) = 2 THEN 1 ELSE 0 END;
+SET IMPLICIT_TRANSACTIONS OFF;
+
+BEGIN TRY
+    SELECT @TenCSDL AS TenCSDL,
+           'MH0001' AS MaMatHang,
+           KetQua.TonKhoMH0001,
+           KetQua.SoHoaDonTH1,
+           KetQua.SoDongChiTietTH1,
+           CASE
+               WHEN KetQua.TonKhoMH0001 IS NULL THEN N'KHÔNG ĐẠT - Thiếu mặt hàng nền MH0001'
+               WHEN KetQua.TonKhoMH0001 = 10
+                    AND KetQua.SoHoaDonTH1 = 0
+                    AND KetQua.SoDongChiTietTH1 = 0 THEN N'ĐẠT'
+               ELSE N'KHÔNG ĐẠT'
+           END AS KetLuan
+    FROM (
+        SELECT (SELECT SoLuongTonKho
+                FROM dbo.MatHang
+                WHERE MaMatHang = 'MH0001') AS TonKhoMH0001,
+               (SELECT COUNT_BIG(*)
+                FROM dbo.HoaDon
+                WHERE MaHoaDon BETWEEN 9100 AND 9199) AS SoHoaDonTH1,
+               (SELECT COUNT_BIG(*)
+                FROM dbo.ChiTietHoaDon
+                WHERE MaHoaDon BETWEEN 9100 AND 9199) AS SoDongChiTietTH1
+    ) AS KetQua;
+END TRY
+BEGIN CATCH
+    IF @BatGiaoTacNgamDinh = 1
+        SET IMPLICIT_TRANSACTIONS ON;
+
+    THROW;
+END CATCH;
+
+IF @BatGiaoTacNgamDinh = 1
+    SET IMPLICIT_TRANSACTIONS ON;
+
 GO
