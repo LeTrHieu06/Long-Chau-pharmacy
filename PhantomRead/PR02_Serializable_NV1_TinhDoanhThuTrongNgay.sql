@@ -1,0 +1,23 @@
+﻿-- SERIALIZABLE
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+DECLARE @Ngay DATE = CONVERT(DATE, SYSDATETIME());
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    EXEC dbo.TinhDoanhThuTrongNgay @NgayTongHop = @Ngay;
+    -- この間新しいインヴォイスが加わられる
+    WAITFOR DELAY '00:00:15';
+
+    SELECT MaHoaDon, NgayLap, TongTien
+    FROM dbo.HoaDon
+    WHERE CONVERT(DATE, NgayLap) = @Ngay
+    ORDER BY NgayLap, MaHoaDon;
+
+    COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+    THROW;
+END CATCH;
+GO
