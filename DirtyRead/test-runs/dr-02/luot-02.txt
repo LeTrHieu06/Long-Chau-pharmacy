@@ -1,0 +1,80 @@
+TH1 DR02 · lượt 02 · lần thử 01
+CSDL LongChau_Locking
+
+=== Reset trước lượt chạy ===
+TenCSDL
+-------
+LongChau_Locking
+
+(1 rows affected)
+
+(0 rows affected)
+
+(0 rows affected)
+
+(1 rows affected)
+Đã reset TH1. Tồn kho MH0001 bằng 10 và phạm vi hóa đơn 9100–9199 đã được dọn.
+
+=== NV1 Results và Messages ===
+Changed database context to 'LongChau_Locking'.
+TH1 DR02 [NV1 04:24:56.411] Bắt đầu. CSDL=LongChau_Locking, SPID=75, RCSI=0.
+TH1 [NV1 04:24:56.411] Bắt đầu trừ 1 hộp của MH0001.
+TH1 [NV1 04:24:56.411] Đã trừ tồn kho. Bắt đầu đọc tồn tạm và đơn giá trong giao tác.
+TH1 [NV1 04:24:56.411] Đã đọc tồn tạm = 9, đơn giá = 35000.
+TH1 [NV1 04:24:56.411] Bắt đầu ghi hóa đơn 9100.
+TH1 [NV1 04:24:56.411] Đã ghi hóa đơn. Bắt đầu ghi chi tiết.
+TH1 [NV1 04:24:56.411] Đã ghi chi tiết hóa đơn.
+TH1 [NV1 04:24:56.411] Bắt đầu chờ khách xác nhận trong 15 giây.
+TH1 [NV1 04:25:11.406] Đã hết thời gian chờ. Khách hủy hóa đơn, bắt đầu ROLLBACK.
+TH1 [NV1 04:25:11.406] Đã ROLLBACK. Tồn tạm trước khi hủy = 9.
+MaCauHinh|VaiTro|TenCSDL|SPID|RCSIBat|MucCoLap|LucBatDau|LucKetThuc|ThoiGianChay_ms|MaKetQua|TonKhoTamThoi
+---------|------|-------|----|-------|--------|---------|----------|---------------|--------|-------------
+DR02|NV1|LongChau_Locking|75|0|READ COMMITTED|2026-12-04 04:24:56.4114606|2026-12-04 04:25:11.4065458|14995|2|9
+
+(1 rows affected)
+
+=== NV2 Results và Messages ===
+Changed database context to 'LongChau_Locking'.
+TH1 DR02 [NV2 04:24:58.876] Bắt đầu. CSDL=LongChau_Locking, SPID=66, RCSI=0.
+TH1 [NV2 04:24:58.885] Bắt đầu đọc tồn kho MH0001 ở READ COMMITTED.
+TH1 [NV2 04:25:11.432] Đã đọc tồn kho = 10.
+TH1 [NV2 04:25:11.432] Đủ 10 hộp. Bắt đầu COMMIT.
+TH1 [NV2 04:25:11.432] Đã COMMIT.
+MaCauHinh|VaiTro|TenCSDL|SPID|RCSIBat|MucCoLap|LucBatDau|LucKetThuc|ThoiGianChay_ms|MaKetQua|TonKhoDocDuoc|DuHang
+---------|------|-------|----|-------|--------|---------|----------|---------------|--------|-------------|------
+DR02|NV2|LongChau_Locking|66|0|READ COMMITTED|2026-12-04 04:24:58.8769064|2026-12-04 04:25:11.4323427|12556|0|10|1
+
+(1 rows affected)
+
+=== TheoDoiKhoa.sql từ kết nối thứ ba ===
+TenCSDL|SPIDTheoDoi|LucLayMau
+-------|-----------|---------
+LongChau_Locking|79|2026-12-04 04:25:00.2603751
+PhienDangCho|PhienDangChan|LoaiCho|ThoiGianCho_ms|ThoiDiemBatDauCho|MucCoLap
+------------|-------------|-------|--------------|-----------------|--------
+66|75|LCK_M_S|1376|2026-12-04 04:24:58.8885679|READ COMMITTED
+MaPhien|TenBang|TenChiMuc|LoaiTaiNguyen|CheDoKhoa|TrangThai
+-------|-------|---------|-------------|---------|---------
+66|NULL|NULL|DATABASE|S|GRANT
+66|MatHang|NULL|OBJECT|IS|GRANT
+66|MatHang|PK_MatHang|PAGE|IS|GRANT
+66|MatHang|PK_MatHang|KEY|S|WAIT
+75|NULL|NULL|DATABASE|S|GRANT
+75|ChiTietHoaDon|NULL|OBJECT|IX|GRANT
+75|ChiTietHoaDon|PK_ChiTietHoaDon|PAGE|IX|GRANT
+75|ChiTietHoaDon|PK_ChiTietHoaDon|KEY|X|GRANT
+75|HoaDon|NULL|OBJECT|IX|GRANT
+75|HoaDon|IX_HoaDon_NgayLap|PAGE|IX|GRANT
+75|HoaDon|IX_HoaDon_NgayLap|KEY|X|GRANT
+75|HoaDon|PK_HoaDon|PAGE|IX|GRANT
+75|HoaDon|PK_HoaDon|KEY|X|GRANT
+75|MatHang|NULL|OBJECT|IX|GRANT
+75|MatHang|PK_MatHang|PAGE|IX|GRANT
+75|MatHang|PK_MatHang|KEY|X|GRANT
+
+=== Kiểm tra cuối trước lần reset tiếp theo ===
+TenCSDL|MaMatHang|TonKhoMH0001|SoHoaDonTH1|SoDongChiTietTH1|KetLuan
+-------|---------|------------|-----------|----------------|-------
+LongChau_Locking|MH0001|10|0|0|ĐẠT
+
+(1 rows affected)
